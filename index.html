@@ -16,9 +16,10 @@
             justify-content: center; 
             min-height: 100vh; 
             overflow: hidden;
+            padding-top: 58px;
+            box-sizing: border-box;
         }
 
-        /* Canvas de animação no fundo */
         #sky-canvas {
             position: fixed;
             top: 0;
@@ -29,59 +30,73 @@
             pointer-events: none;
         }
         
+        .header { 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 8px; 
+            background: rgba(15, 20, 30, 0.72); 
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+            padding: 6px 20px; 
+            box-sizing: border-box;
+        }
+
         .container { 
             position: relative;
             z-index: 1;
             background: transparent; 
-            padding: 20px; 
+            padding: 16px; 
             border-radius: 20px; 
             width: 95%; 
-            max-width: 640px; 
+            max-width: 600px; 
             text-align: center; 
-        }
-
-        /* Cabeçalho minimizado e discreto */
-        .header { 
-            display: flex; 
-            align-items: center; 
-            justify-content: space-between; 
-            gap: 10px; 
-            margin-bottom: 18px; 
-            background: rgba(15, 20, 30, 0.62); 
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-            padding: 7px 14px; 
-            border-radius: 10px; 
         }
 
         .brand-group {
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            gap: 8px;
+            gap: 10px;
         }
 
-        .logo { width: 24px; height: 24px; object-fit: contain; }
+        .logo { width: 22px; height: 22px; object-fit: contain; }
+        .logo-featured {
+            width: 36px;
+            height: 36px;
+            padding: 2px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1.5px solid #f3d263;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.65), 0 2px 6px rgba(0, 0, 0, 0.65);
+            object-fit: contain;
+            box-sizing: border-box;
+        }
+
         h1 { 
             color: #D4AF37; 
             font-style: italic;
             margin: 0; 
-            font-size: 16px; 
+            font-size: 15px; 
             font-weight: 600;
             letter-spacing: 0.4px;
             text-shadow: 0 1px 3px rgba(0,0,0,0.9); 
         }
 
-        /* Seletor de Idiomas Compacto */
         .lang-select {
             background: rgba(10, 14, 22, 0.85);
             color: #D4AF37;
             border: 1px solid rgba(212, 175, 55, 0.45);
             border-radius: 6px;
             padding: 4px 7px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             cursor: pointer;
             outline: none;
@@ -99,13 +114,12 @@
             font-weight: 600;
         }
 
-        /* Janela de Busca com alto contraste */
         .search-wrapper {
             position: relative;
             display: flex;
             align-items: center;
             width: 100%;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             background: rgba(14, 19, 28, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -128,8 +142,8 @@
         }
 
         .search-icon {
-            padding-left: 16px;
-            font-size: 18px;
+            padding-left: 14px;
+            font-size: 16px;
             color: #D4AF37;
             user-select: none;
             pointer-events: none;
@@ -137,8 +151,8 @@
 
         .search-wrapper input { 
             width: 100%; 
-            padding: 16px 14px; 
-            font-size: 18px; 
+            padding: 12px 12px; 
+            font-size: 15px; 
             font-weight: 500;
             border: none;
             outline: none;
@@ -157,12 +171,12 @@
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #e0e0e0;
-            font-size: 14px;
+            font-size: 12px;
             font-weight: bold;
-            width: 28px;
-            height: 28px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
-            margin-right: 12px;
+            margin-right: 10px;
             cursor: pointer;
             display: none;
             align-items: center;
@@ -178,22 +192,21 @@
             color: #ffffff;
         }
 
-        /* Botões em alto relevo e 3D */
         .buttons {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             justify-content: center;
             flex-wrap: wrap;
-            margin-bottom: 24px;
+            margin-bottom: 18px;
             perspective: 800px;
         }
 
         .buttons button {
             position: relative;
-            padding: 12px 22px;
-            font-size: 14px;
+            padding: 9px 16px;
+            font-size: 12.5px;
             font-weight: 700;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.3px;
             cursor: pointer;
             background: linear-gradient(180deg, rgba(35, 42, 56, 0.9) 0%, rgba(20, 25, 35, 0.92) 52%, rgba(10, 13, 20, 0.96) 100%);
             color: #D4AF37;
@@ -261,28 +274,27 @@
                 inset 0 2px 5px rgba(0, 0, 0, 0.7);
         }
 
-        /* Caixa de Notícias */
         .news-box {
             background: rgba(14, 19, 28, 0.82);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(212, 175, 55, 0.4);
             border-radius: 14px;
-            padding: 16px;
+            padding: 13px 15px;
             color: #fff;
             text-align: left;
-            max-height: 230px;
+            max-height: 195px;
             overflow-y: auto;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
         }
 
         .news-title {
-            font-size: 16px;
+            font-size: 13.5px;
             font-weight: bold;
             color: #D4AF37;
-            margin-bottom: 12px;
+            margin-bottom: 9px;
             border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-            padding-bottom: 6px;
+            padding-bottom: 5px;
         }
 
         .news-list {
@@ -292,8 +304,8 @@
         }
 
         .news-item {
-            margin-bottom: 10px;
-            padding-bottom: 8px;
+            margin-bottom: 7px;
+            padding-bottom: 6px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
@@ -306,8 +318,8 @@
         .news-item a {
             color: #f0f2f5;
             text-decoration: none;
-            font-size: 14px;
-            line-height: 1.4;
+            font-size: 12.5px;
+            line-height: 1.35;
             display: block;
             transition: color 0.2s;
         }
@@ -318,7 +330,7 @@
         }
 
         .news-box::-webkit-scrollbar {
-            width: 6px;
+            width: 5px;
         }
         .news-box::-webkit-scrollbar-thumb {
             background: rgba(212, 175, 55, 0.45);
@@ -330,22 +342,22 @@
 
 <canvas id="sky-canvas"></canvas>
 
-<div class="container">
-    <div class="header">
-        <div class="brand-group">
-            <img src="https://i.ibb.co/fGPvnNkr/icone.png" alt="Icone" class="logo">
-            <h1 id="app-title">Lenium Navegador</h1>
-            <img src="https://i.ibb.co/n8Dvmqbr/logo.png" alt="Logo Lenium" class="logo">
-        </div>
-        <select id="lang-select" class="lang-select" aria-label="Idioma / Language" onchange="changeLanguage(this.value)">
-            <option value="pt">🇧🇷 PT</option>
-            <option value="en">🇺🇸 EN</option>
-            <option value="es">🇪🇸 ES</option>
-            <option value="fr">🇫🇷 FR</option>
-            <option value="vi">🇻🇳 VI</option>
-        </select>
+<header class="header">
+    <div class="brand-group">
+        <img src="https://i.ibb.co/fGPvnNkr/icone.png" alt="Icone" class="logo">
+        <h1 id="app-title">Lenium Navegador</h1>
+        <img src="https://i.ibb.co/n8Dvmqbr/logo.png" alt="Logo Lenium" class="logo-featured">
     </div>
-    
+    <select id="lang-select" class="lang-select" aria-label="Idioma / Language" onchange="changeLanguage(this.value)">
+        <option value="pt">🇧🇷 PT</option>
+        <option value="en">🇺🇸 EN</option>
+        <option value="es">🇪🇸 ES</option>
+        <option value="fr">🇫🇷 FR</option>
+        <option value="vi">🇻🇳 VI</option>
+    </select>
+</header>
+
+<div class="container">
     <div class="search-wrapper">
         <span class="search-icon">🔍</span>
         <input type="text" id="query" placeholder="O que deseja buscar?" autocomplete="off" autofocus>
@@ -368,7 +380,53 @@
 </div>
 
 <script>
-    // --- DICIONÁRIO DE IDIOMAS ---
+    let introSoundPlayed = false;
+
+    function playIntroSound() {
+        if (introSoundPlayed) return;
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+
+            const playChime = () => {
+                if (introSoundPlayed) return;
+                introSoundPlayed = true;
+                const now = ctx.currentTime;
+                const freqs = [523.25, 659.25, 783.99, 1046.50];
+
+                freqs.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.08);
+
+                    gain.gain.setValueAtTime(0.001, now + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.08 + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 1.1);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * 0.08);
+                    osc.stop(now + i * 0.08 + 1.15);
+                });
+            };
+
+            if (ctx.state === 'suspended') {
+                ctx.resume().then(() => {
+                    if (ctx.state === 'running') playChime();
+                }).catch(() => {});
+            } else {
+                playChime();
+            }
+        } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', playIntroSound);
+    ['click', 'keydown', 'touchstart'].forEach(evt => {
+        window.addEventListener(evt, playIntroSound, { once: true });
+    });
+
     const translations = {
         pt: {
             htmlLang: 'pt-br',
@@ -534,7 +592,6 @@
     applyTranslations(currentLang);
     loadNews();
 
-    // --- ANIMAÇÃO DE PÁSSAROS, AVIÕES E MACACO ---
     const canvas = document.getElementById('sky-canvas');
     const ctx = canvas.getContext('2d');
 
@@ -546,10 +603,7 @@
     resizeCanvas();
 
     class Bird {
-        constructor() {
-            this.reset(true);
-        }
-
+        constructor() { this.reset(true); }
         reset(initial = false) {
             this.direction = Math.random() > 0.3 ? 1 : -1;
             this.x = initial ? Math.random() * canvas.width : (this.direction === 1 ? -30 : canvas.width + 30);
@@ -560,42 +614,32 @@
             this.wingSpeed = Math.random() * 0.12 + 0.10;
             this.verticalOffset = Math.random() * 100;
         }
-
         update() {
             this.x += this.speed;
             this.wingAngle += this.wingSpeed;
             this.y += Math.sin(this.x * 0.015 + this.verticalOffset) * 0.25;
-
-            if ((this.direction === 1 && this.x > canvas.width + 40) || 
-                (this.direction === -1 && this.x < -40)) {
+            if ((this.direction === 1 && this.x > canvas.width + 40) || (this.direction === -1 && this.x < -40)) {
                 this.reset(false);
             }
         }
-
         draw() {
             const flap = Math.sin(this.wingAngle) * (this.size * 0.7);
             ctx.save();
             ctx.translate(this.x, this.y);
-            
             ctx.strokeStyle = 'rgba(30, 35, 45, 0.75)';
             ctx.lineWidth = 1.6;
             ctx.lineCap = 'round';
-            
             ctx.beginPath();
             ctx.moveTo(-this.size, -flap);
             ctx.quadraticCurveTo(-this.size * 0.4, -this.size * 0.4, 0, 0);
             ctx.quadraticCurveTo(this.size * 0.4, -this.size * 0.4, this.size, -flap);
             ctx.stroke();
-            
             ctx.restore();
         }
     }
 
     class Plane {
-        constructor() {
-            this.reset(true);
-        }
-
+        constructor() { this.reset(true); }
         reset(initial = false) {
             this.direction = Math.random() > 0.5 ? 1 : -1;
             this.x = initial ? Math.random() * canvas.width : (this.direction === 1 ? -150 : canvas.width + 150);
@@ -604,33 +648,26 @@
             this.scale = Math.random() * 0.4 + 0.45;
             this.trailLength = Math.random() * 90 + 70;
         }
-
         update() {
             this.x += this.speed;
-            if ((this.direction === 1 && this.x > canvas.width + 200) || 
-                (this.direction === -1 && this.x < -200)) {
+            if ((this.direction === 1 && this.x > canvas.width + 200) || (this.direction === -1 && this.x < -200)) {
                 this.reset(false);
             }
         }
-
         draw() {
             ctx.save();
             ctx.translate(this.x, this.y);
-
             const grad = ctx.createLinearGradient(0, 0, -this.direction * this.trailLength, 0);
             grad.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
             grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
             ctx.strokeStyle = grad;
             ctx.lineWidth = 2 * this.scale;
             ctx.beginPath();
             ctx.moveTo(0, 0);
             ctx.lineTo(-this.direction * this.trailLength, 0);
             ctx.stroke();
-
             ctx.scale(this.direction * this.scale, this.scale);
             ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-
             ctx.beginPath();
             ctx.ellipse(0, 0, 14, 2.2, 0, 0, Math.PI * 2);
             ctx.moveTo(2, 0);
@@ -644,7 +681,6 @@
             ctx.lineTo(-14, -6);
             ctx.lineTo(-12, 0);
             ctx.fill();
-
             ctx.restore();
         }
     }
@@ -658,28 +694,20 @@
             this.pos = 0;
             this.lookAngle = 0;
         }
-
         spawn() {
             const edges = ['left', 'right', 'bottom'];
             this.edge = edges[Math.floor(Math.random() * edges.length)];
-            
-            if (this.edge === 'bottom') {
-                this.pos = Math.random() * (canvas.width - 140) + 70;
-            } else {
-                this.pos = Math.random() * (canvas.height - 180) + 90;
-            }
-            
+            this.pos = this.edge === 'bottom'
+                ? Math.random() * (canvas.width - 140) + 70
+                : Math.random() * (canvas.height - 180) + 90;
             this.state = 'peeking_in';
             this.progress = 0;
             this.lookAngle = 0;
         }
-
         update() {
             if (this.state === 'hidden') {
                 this.timer--;
-                if (this.timer <= 0) {
-                    this.spawn();
-                }
+                if (this.timer <= 0) this.spawn();
             } else if (this.state === 'peeking_in') {
                 this.progress += 0.03;
                 if (this.progress >= 1) {
@@ -690,9 +718,7 @@
             } else if (this.state === 'looking') {
                 this.timer--;
                 this.lookAngle += 0.06;
-                if (this.timer <= 0) {
-                    this.state = 'peeking_out';
-                }
+                if (this.timer <= 0) this.state = 'peeking_out';
             } else if (this.state === 'peeking_out') {
                 this.progress -= 0.03;
                 if (this.progress <= 0) {
@@ -702,98 +728,38 @@
                 }
             }
         }
-
         draw() {
             if (this.state === 'hidden' || this.progress <= 0) return;
-
             ctx.save();
             const ease = Math.sin(this.progress * Math.PI * 0.5);
             const popDistance = ease * 36;
-
-            if (this.edge === 'bottom') {
-                ctx.translate(this.pos, canvas.height + 22 - popDistance);
-            } else if (this.edge === 'left') {
-                ctx.translate(-22 + popDistance, this.pos);
-                ctx.rotate(Math.PI / 2);
-            } else if (this.edge === 'right') {
-                ctx.translate(canvas.width + 22 - popDistance, this.pos);
-                ctx.rotate(-Math.PI / 2);
-            }
+            if (this.edge === 'bottom') ctx.translate(this.pos, canvas.height + 22 - popDistance);
+            else if (this.edge === 'left') { ctx.translate(-22 + popDistance, this.pos); ctx.rotate(Math.PI / 2); }
+            else { ctx.translate(canvas.width + 22 - popDistance, this.pos); ctx.rotate(-Math.PI / 2); }
 
             ctx.fillStyle = '#5c3a21';
-            ctx.beginPath();
-            ctx.arc(-20, -2, 8, 0, Math.PI * 2);
-            ctx.arc(20, -2, 8, 0, Math.PI * 2);
-            ctx.fill();
-
+            ctx.beginPath(); ctx.arc(-20, -2, 8, 0, Math.PI * 2); ctx.arc(20, -2, 8, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#e5b887';
-            ctx.beginPath();
-            ctx.arc(-20, -2, 4.5, 0, Math.PI * 2);
-            ctx.arc(20, -2, 4.5, 0, Math.PI * 2);
-            ctx.fill();
-
+            ctx.beginPath(); ctx.arc(-20, -2, 4.5, 0, Math.PI * 2); ctx.arc(20, -2, 4.5, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#5c3a21';
-            ctx.beginPath();
-            ctx.arc(0, 0, 18, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.moveTo(-4, -17);
-            ctx.quadraticCurveTo(0, -25, 3, -17);
-            ctx.fill();
-
+            ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(-4, -17); ctx.quadraticCurveTo(0, -25, 3, -17); ctx.fill();
             ctx.fillStyle = '#e5b887';
-            ctx.beginPath();
-            ctx.arc(-6, -3, 7, 0, Math.PI * 2);
-            ctx.arc(6, -3, 7, 0, Math.PI * 2);
-            ctx.ellipse(0, 6, 11, 8, 0, 0, Math.PI * 2);
-            ctx.fill();
-
+            ctx.beginPath(); ctx.arc(-6, -3, 7, 0, Math.PI * 2); ctx.arc(6, -3, 7, 0, Math.PI * 2); ctx.ellipse(0, 6, 11, 8, 0, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(-6, -3, 4.2, 0, Math.PI * 2);
-            ctx.arc(6, -3, 4.2, 0, Math.PI * 2);
-            ctx.fill();
-
+            ctx.beginPath(); ctx.arc(-6, -3, 4.2, 0, Math.PI * 2); ctx.arc(6, -3, 4.2, 0, Math.PI * 2); ctx.fill();
             const eyeShift = Math.sin(this.lookAngle) * 1.8;
             ctx.fillStyle = '#1a1a1a';
-            ctx.beginPath();
-            ctx.arc(-6 + eyeShift, -3, 2.1, 0, Math.PI * 2);
-            ctx.arc(6 + eyeShift, -3, 2.1, 0, Math.PI * 2);
-            ctx.fill();
-
+            ctx.beginPath(); ctx.arc(-6 + eyeShift, -3, 2.1, 0, Math.PI * 2); ctx.arc(6 + eyeShift, -3, 2.1, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(-6.6 + eyeShift, -3.8, 0.8, 0, Math.PI * 2);
-            ctx.arc(5.4 + eyeShift, -3.8, 0.8, 0, Math.PI * 2);
-            ctx.fill();
-
+            ctx.beginPath(); ctx.arc(-6.6 + eyeShift, -3.8, 0.8, 0, Math.PI * 2); ctx.arc(5.4 + eyeShift, -3.8, 0.8, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#4a2e1b';
-            ctx.beginPath();
-            ctx.arc(-2.5, 4, 1.2, 0, Math.PI * 2);
-            ctx.arc(2.5, 4, 1.2, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.strokeStyle = '#4a2e1b';
-            ctx.lineWidth = 1.4;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.arc(0, 7, 4.5, 0.15 * Math.PI, 0.85 * Math.PI);
-            ctx.stroke();
-
-            ctx.fillStyle = '#e5b887';
-            ctx.strokeStyle = '#5c3a21';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.ellipse(-16, 13, 5, 3.2, 0.2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.ellipse(16, 13, 5, 3.2, -0.2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
+            ctx.beginPath(); ctx.arc(-2.5, 4, 1.2, 0, Math.PI * 2); ctx.arc(2.5, 4, 1.2, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#4a2e1b'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.arc(0, 7, 4.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+            ctx.fillStyle = '#e5b887'; ctx.strokeStyle = '#5c3a21'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.ellipse(-16, 13, 5, 3.2, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(16, 13, 5, 3.2, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             ctx.restore();
         }
     }
@@ -804,20 +770,9 @@
 
     function animateSky() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        planes.forEach(plane => {
-            plane.update();
-            plane.draw();
-        });
-
-        birds.forEach(bird => {
-            bird.update();
-            bird.draw();
-        });
-
-        monkey.update();
-        monkey.draw();
-
+        planes.forEach(plane => { plane.update(); plane.draw(); });
+        birds.forEach(bird => { bird.update(); bird.draw(); });
+        monkey.update(); monkey.draw();
         requestAnimationFrame(animateSky);
     }
 
